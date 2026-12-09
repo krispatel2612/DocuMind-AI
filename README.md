@@ -244,15 +244,6 @@ Planned improvements include:
 - Avoid committing uploaded documents or local vector databases.
 - Validate uploaded file types and handle document-processing errors.
 
-## 📸 Application Screenshots
-
-Add your application screenshot to:
-
-```text
-docs/screenshots/dashboard.png
-```
-
-Then display it here:
 
 
 ## 👨‍💻 Author
