@@ -1,129 +1,275 @@
-# Question-Answering-System-using-RAG
+# 📚 DocuMind AI — Intelligent Multi-Document Research Assistant
 
-By [<b>Hema Kalyan Murapaka</b>](https://hemakalyan.netlify.app)
+**DocuMind AI** is an AI-powered document research assistant that allows users to upload documents, ask questions in natural language, generate summaries, and retrieve relevant information with source references.
 
-Connect with me on social media and explore my work:
+Built using **Retrieval-Augmented Generation (RAG)**, LangChain, Hugging Face embeddings, ChromaDB, Groq, and Streamlit, DocuMind AI makes document research faster and more convenient.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/hemakalyan)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=flat-square&logo=github)](https://github.com/KalyanM45)
-[![Medium](https://img.shields.io/badge/Medium-Follow-03a57a?style=flat-square&logo=medium)](https://medium.com/@kalyan45)
-[![Twitter](https://img.shields.io/twitter/follow/KalyanM45?style=social)](https://x.com/mhemakalyan)
-[![Sponsor Hema Kalyan Murapaka](https://img.shields.io/badge/Sponsor-Hema_Kalyan-28a745?style=flat-square&logo=github-sponsors)](https://github.com/sponsors/KalyanM45)
+---
 
-**Special Thanks to GitHub Sponsors**
+## ✨ Features
 
-## About The Project
+- **Multi-format document upload:** Upload PDF, DOCX, and TXT files.
+- **Intelligent document processing:** Extract and split document content into manageable chunks.
+- **Semantic search:** Find relevant information using vector embeddings.
+- **AI-powered question answering:** Ask questions about uploaded documents using Groq.
+- **Document summarization:** Generate AI-powered summaries of selected documents.
+- **Source references:** Display document filenames and page references supporting answers.
+- **Multi-document support:** Store and search across multiple uploaded documents.
+- **Interactive chat interface:** Ask follow-up questions through a Streamlit interface.
+- **Persistent vector storage:** Store document embeddings locally using ChromaDB.
+
+## 🛠️ Technology Stack
+
+| Category               | Technology                           |
+| ---------------------- | ------------------------------------ |
+| Programming Language   | Python                               |
+| Frontend               | Streamlit                            |
+| LLM Integration        | Groq                                 |
+| Language Model         | GPT-OSS 120B (`openai/gpt-oss-120b`) |
+| RAG Framework          | LangChain                            |
+| Embedding Model        | Sentence Transformers                |
+| Embeddings             | Hugging Face                         |
+| Vector Database        | ChromaDB                             |
+| Document Processing    | PyPDF, python-docx                   |
+| Environment Management | python-dotenv                        |
+
+## 🏗️ System Architecture
+
+DocuMind AI follows a Retrieval-Augmented Generation architecture.
+
+```mermaid
+flowchart TD
+    A[User uploads documents] --> B[Document Loader]
+    B --> C[Text Extraction]
+    C --> D[Text Splitter]
+    D --> E[Hugging Face Embeddings]
+    E --> F[(ChromaDB)]
+    G[User Question] --> H[Semantic Retrieval]
+    F --> H
+    H --> I[Relevant Document Chunks]
+    I --> J[Groq LLM]
+    J --> K[AI Generated Answer]
+    K --> L[Source References]
+    K --> M[Streamlit Interface]
+    L --> M
+```
+
+### RAG Workflow
+
+1. Users upload documents through the Streamlit interface.
+2. The document loader extracts text from uploaded files.
+3. The extracted text is divided into smaller chunks.
+4. Hugging Face generates vector embeddings for each chunk.
+5. ChromaDB stores the embeddings and associated metadata.
+6. When a user asks a question, semantic search retrieves relevant chunks.
+7. Retrieved content is passed to the Groq language model.
+8. The model generates a document-grounded response.
+9. The application displays the answer and available source references.
+
+## 📂 Project Structure
+
+```text
+DocuMind-AI/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── .env.example
+├── .gitignore
+│
+├── config/
+│   ├── __init__.py
+│   └── settings.py
+│
+├── core/
+│   ├── __init__.py
+│   ├── document_loader.py
+│   ├── text_splitter.py
+│   ├── embeddings.py
+│   ├── vector_store.py
+│   ├── retriever.py
+│   └── rag_pipeline.py
+│
+├── database/
+│   └── __init__.py
+│
+├── components/
+│   └── __init__.py
+│
+├── utils/
+│   └── __init__.py
+│
+├── tests/
+│   ├── __init__.py
+│   ├── test_rag_core.py
+│   ├── test_groq.py
+│   └── test_pdf_ingestion.py
+│
+├── Artifacts/
+│   └── Articles.pdf
+│
+└── data/
+    ├── uploads/
+    └── chroma_db/
+```
+
+*Note: Local databases, uploaded files, and virtual environments should not be committed to GitHub.*
+
+## ⚙️ Installation and Setup
+
+Follow these steps to run DocuMind AI locally.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/DocuMind-AI.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd DocuMind-AI
+```
+
+### 2. Create a virtual environment
+
+Python 3.11 is recommended for this project.
+
+```powershell
+py -3.11 -m venv .venv
+```
+
+Activate the virtual environment:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```powershell
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file from the example:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `.env` and configure your Groq API key:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+LLM_MODEL=openai/gpt-oss-120b
+EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+
+CHROMA_DB_PATH=./data/chroma_db
+DATABASE_PATH=./data/documind.db
+
+CHUNK_SIZE=1000
+CHUNK_OVERLAP=200
+RETRIEVER_K=5
+```
+
+Get your Groq API key from:
+
+[https://console.groq.com/keys](https://console.groq.com/keys)
+
+**Security:** Never commit your `.env` file or expose your API key publicly.
+
+### 5. Run the application
+
+```powershell
+streamlit run app.py
+```
+
+Open the application in your browser:
+
+```text
+http://localhost:8501
+```
+
+## 🚀 How to Use
+
+1. Launch DocuMind AI.
+2. Upload one or more PDF, DOCX, or TXT documents.
+3. Click **Process Documents**.
+4. Select a document or choose all documents.
+5. Ask questions about the uploaded content.
+6. View AI-generated answers and their source references.
+7. Use the summarization feature to summarize a selected document.
+
+## 🧪 Testing
+
+The project includes tests for its main RAG components.
+
+Run the core RAG test:
+
+```powershell
+python -m tests.test_rag_core
+```
+
+Test Groq integration:
+
+```powershell
+python -m tests.test_groq
+```
+
+Test PDF ingestion and question answering:
+
+```powershell
+python -m tests.test_pdf_ingestion
+```
+
+## 🔮 Future Enhancements
+
+Planned improvements include:
+
+- Persistent chat history using SQLite.
+- User authentication and individual workspaces.
+- Document comparison and cross-document reasoning.
+- Improved source highlighting and citation accuracy.
+- Export summaries and answers to PDF and DOCX.
+- Advanced retrieval and RAG evaluation.
+- Cloud deployment.
+
+## 🔐 Security
+
+- Store API keys in environment variables.
+- Exclude `.env` and local secrets from version control.
+- Avoid committing uploaded documents or local vector databases.
+- Validate uploaded file types and handle document-processing errors.
+
+## 📸 Application Screenshots
+
+Add your application screenshot to:
+
+```text
+docs/screenshots/dashboard.png
+```
+
+Then display it here:
 
 
-The Document Question Answering System is a sophisticated tool designed to streamline information retrieval from vast document collections. Built on a foundation of advanced natural language processing techniques, the system features a user-friendly interface powered by Streamlit. Leveraging the LangChain framework and Google Generative AI, it ingests documents, converts them into vector embeddings, and employs the Retrieval augmentation generation(RAG) architecture for accurate question answering. Users can input queries through the intuitive interface, with the system retrieving precise answers based on the document context. With its efficiency, accuracy, and scalability, the system finds applications in research, knowledge management, education, and customer support, representing a significant advancement in information access technology.
 
-## Library Requirements
+## 📜 License and Attribution
 
- - faiss-cpu
- - langchain-groq
- - PyPDF2
- - langchain_google_genai
- - langchain
- - streamlit
- - python-dotenv
+This project is an enhanced derivative of the original:
 
-## Getting Started
+**Question-Answering-System-using-RAG**
 
-This will help you understand how you may give instructions on setting up your project locally.
-To get a local copy up and running follow these simple example steps.
+## 👨‍💻 Author
 
-## Installation Steps
+**Kris Patel**
 
-### Option 1: Installation from GitHub
+GitHub: [https://github.com/krispatel2612](https://github.com/krispatel2612)
 
-Follow these steps to install and set up the project directly from the GitHub repository:
+---
 
-1. **Clone the Repository**
-   - Open your terminal or command prompt.
-   - Navigate to the directory where you want to install the project.
-   - Run the following command to clone the GitHub repository:
-     ```
-     git clone https://github.com/KalyanMurapaka45/Question-Answering-System-using-RAG.git
-     ```
+⭐ If you find DocuMind AI interesting, consider giving the repository a star!
 
-2. **Create a Virtual Environment** (Optional but recommended)
-   - It's a good practice to create a virtual environment to manage project dependencies. Run the following command:
-     ```
-     conda create -p <Environment_Name> python==<python version> -y
-     ```
-
-3. **Activate the Virtual Environment** (Optional)
-   - Activate the virtual environment based on your operating system:
-       ```
-       conda activate <Environment_Name>/
-       ```
-
-4. **Install Dependencies**
-   - Navigate to the project directory:
-     ```
-     cd [project_directory]
-     ```
-   - Run the following command to install project dependencies:
-     ```
-     pip install -r requirements.txt
-     ```
-
-5. **Run the Project**
-   - Start the project by running the appropriate command.
-     ```
-     streamlit run app.py
-     ```
-
-6. **Access the Project**
-   - Open a web browser or the appropriate client to access the project.
-
-
-## API Key Setup
-
-To use this project, you need an API key from Google Gemini Large Language Model and Groq. Follow these steps to obtain and set up your API key:
-
-1. **Get API Key:**
-   - Visit the Provided Links [Groq API](https://console.groq.com/keys) and [Google API](https://aistudio.google.com/app/apikey).
-   - Follow the instructions to create an account and obtain your API key.
-
-2. **Set Up API Key:**
-   - Create a file named `.env` in the project root.
-   - Add your API key to the `.env` file:
-     ```dotenv
-     API_KEY=your_api_key_here
-     ```
-
-   **Note:** Keep your API key confidential. Do not share it publicly or expose it in your code.<br>
-
-
-## Contributing
-
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-• **Report bugs**: If you encounter any bugs, please let us know. Open up an issue and let us know the problem.
-
-• **Contribute code**: If you are a developer and want to contribute, follow the instructions below to get started!
-
-1. Fork the Project
-2. Create your Feature Branch
-3. Commit your Changes
-4. Push to the Branch
-5. Open a Pull Request
-
-• **Suggestions**: If you don't want to code but have some awesome ideas, open up an issue explaining some updates or improvements you would like to see!
-
-#### Don't forget to give the project a star! Thanks again!
-
-## License
-
-This project is licensed under the [Open Source Initiative (OSI)](https://opensource.org/) approved GNU General Public License v3.0 License - see the [LICENSE.txt](LICENSE.txt) file for details.<br>
-
-
-## Contact Details
-
-Hema Kalyan Murapaka - [kalyanmurapaka274@gmail.com](kalyanmurapaka274@gmail.com)<br>
-
-
-## Acknowledgements
-
-We'd like to extend our gratitude to all individuals and organizations who have played a role in the development and success of this project. Your support, whether through contributions, inspiration, or encouragement, has been invaluable. Thank you for being a part of our journey.
+**DocuMind AI — Making document research smarter with AI.**
