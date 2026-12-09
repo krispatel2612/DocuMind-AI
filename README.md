@@ -122,7 +122,7 @@ Follow these steps to run DocuMind AI locally.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/DocuMind-AI.git
+git clone https://github.com/krispatel2612/DocuMind-AI.git
 ```
 
 Navigate to the project directory:
@@ -254,13 +254,6 @@ docs/screenshots/dashboard.png
 
 Then display it here:
 
-
-
-## 📜 License and Attribution
-
-This project is an enhanced derivative of the original:
-
-**Question-Answering-System-using-RAG**
 
 ## 👨‍💻 Author
 
